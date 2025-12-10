@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  # 代理池应用服务
+  proxy_pool:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: proxy_pool_app
+    restart: always
+    # ports:
+    #   - "5000:5000"
+    volumes:
+      - ./log.txt:/app/log.txt
+      - ./proxy_pool/settings.py:/app/proxy_pool/settings.py
+    networks:
+      - proxy_pool_network
+networks:
+  proxy_pool_network:
